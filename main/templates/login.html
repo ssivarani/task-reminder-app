@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Reminder - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .logo-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: black;
+        }
+
+        .card {
+            border-radius: 15px;
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100 bg-dark text-white">
+<main class="flex-grow-1">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-black px-3">
+    <div class="d-flex align-items-center gap-2">
+        <div class="logo-circle">
+            <i class="bi bi-journal-text"></i>
+        </div>
+        <span class="navbar-brand">Task Management</span>
+    </div>
+
+    <a href="{% url 'task' %}" class="btn btn-secondary btn-sm">
+        Home
+    </a>
+</nav>
+
+<!-- HEADER -->
+<div class="text-center mt-4">
+    <h1>Login to Your Account</h1>
+    <p>Access your task dashboard</p>
+</div>
+
+<!-- FORM -->
+<div class="container d-flex justify-content-center mt-4">
+
+    <div class="card p-4 text-dark shadow" style="width: 380px;">
+
+        <h4 class="text-center mb-3">Login</h4>
+
+        <!-- ERROR MESSAGE -->
+        {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+
+            <input type="text"
+                   name="username"
+                   class="form-control mb-2"
+                   placeholder="Username"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   class="form-control mb-3"
+                   placeholder="Password"
+                   required>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Login
+            </button>
+        </form>
+
+        <div class="text-center mt-3">
+            Don’t have an account?
+            <a href="{% url 'register' %}" class="text-decoration-none">
+                Register
+            </a>
+        </div>
+
+    </div>
+</div>
+</main>
+
+<footer class="bg-black text-white mt-auto py-3">
+  <div class="container text-center">
+    <p class="text-secondary mb-0">
+      © 2026 Task Management App | All Rights Reserved
+    </p>
+  </div>
+</footer>
+</body>
+</html>
